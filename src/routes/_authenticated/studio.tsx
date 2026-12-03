@@ -65,9 +65,12 @@ type Boot = Extract<Awaited<ReturnType<typeof studioBootstrap>>, { forbidden: fa
 function PostList({ posts, categories, canPublish }: { posts: Boot["posts"]; categories: Boot["categories"]; canPublish: boolean }) {
   const setStatus = useServerFn(studioSetStatus);
   const qc = useQueryClient();
-  const change = async (id: string, status: "draft" | "published" | "archived") => {
+  const change = async (id: string, status: "draft" | "published" | "archived"): Promise<void> => {
     const r = await setStatus({ data: { id, status } });
-    if (!r.ok) return toast.error(r.error);
+    if (!r.ok) {
+      toast.error(r.error);
+      return;
+    }
     toast.success(status === "published" ? "Published" : status === "draft" ? "Moved to drafts" : "Archived");
     qc.invalidateQueries({ queryKey: studioQueryKey });
   };
@@ -104,9 +107,12 @@ function TaxGroup({ kind, label, items }: { kind: "categories" | "tags" | "topic
   const save = useServerFn(studioSaveTaxonomy);
   const qc = useQueryClient();
   const [name, setName] = useState("");
-  const add = async () => {
+  const add = async (): Promise<void> => {
     const r = await save({ data: { kind, name } });
-    if (!r.ok) return toast.error(r.error);
+    if (!r.ok) {
+      toast.error(r.error);
+      return;
+    }
     setName(""); toast.success("Added");
     qc.invalidateQueries({ queryKey: studioQueryKey });
   };
@@ -154,11 +160,14 @@ function MemberForm({ member, onDone }: { member: Partial<Member>; onDone: () =>
   const qc = useQueryClient();
   const [f, setF] = useState({ name: member.name ?? "", roleTitle: member.role_title ?? "", bio: member.bio ?? "", avatarUrl: member.avatar_url ?? "" });
   const [busy, setBusy] = useState(false);
-  const submit = async () => {
+  const submit = async (): Promise<void> => {
     setBusy(true);
-    const r = await save({ data: { id: member.id, ...f } });
+    const r = await save({ data: { ...(member.id ? { id: member.id } : {}), ...f } });
     setBusy(false);
-    if (!r.ok) return toast.error(r.error);
+    if (!r.ok) {
+      toast.error(r.error);
+      return;
+    }
     toast.success("Profile saved");
     qc.invalidateQueries({ queryKey: studioQueryKey });
     onDone();

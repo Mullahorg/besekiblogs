@@ -48,7 +48,11 @@ function WritePage() {
   const getPost = useServerFn(studioGetPost);
   const save = useServerFn(studioSavePost);
   const b = useQuery({ queryKey: studioQueryKey, queryFn: () => boot() });
-  const p = useQuery({ queryKey: ["studio", "post", id], queryFn: () => getPost({ data: { id: id! } }), enabled: !!id });
+  const p = useQuery({
+    queryKey: ["studio", "post", id],
+    queryFn: () => (id ? getPost({ data: { id } }) : Promise.resolve(null)),
+    enabled: !!id,
+  });
   const [f, setF] = useState(empty);
   const [slugTouched, setSlugTouched] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -71,11 +75,14 @@ function WritePage() {
   const setV = (k: keyof VehicleSpecs, v: string) => setF((o) => ({ ...o, vehicle: { ...o.vehicle, [k]: v } }));
   const toggle = (k: "tagIds" | "topicIds", v: string) => setF((o) => ({ ...o, [k]: o[k].includes(v) ? o[k].filter((x) => x !== v) : [...o[k], v] }));
 
-  const submit = async (publish: boolean) => {
+  const submit = async (publish: boolean): Promise<void> => {
     setBusy(true);
-    const r = await save({ data: { ...f, id, categoryId: f.categoryId || null, authorId: f.authorId || null, publish } });
+    const r = await save({ data: { ...f, ...(id ? { id } : {}), categoryId: f.categoryId || null, authorId: f.authorId || null, publish } });
     setBusy(false);
-    if (!r.ok) return toast.error(r.error);
+    if (!r.ok) {
+      toast.error(r.error);
+      return;
+    }
     toast.success(publish ? "Article published" : "Draft saved");
     qc.invalidateQueries({ queryKey: ["studio"] });
     if (!id && r.id) navigate({ to: "/studio/write", search: { id: r.id }, replace: true });
@@ -99,9 +106,9 @@ function WritePage() {
               <Field label="Make"><Input placeholder="Toyota" value={f.vehicle.make ?? ""} onChange={(e) => setV("make", e.target.value)} /></Field>
               <Field label="Model"><Input placeholder="Prado TX" value={f.vehicle.model ?? ""} onChange={(e) => setV("model", e.target.value)} /></Field>
               <Field label="Year"><Input placeholder="2019" value={f.vehicle.year ?? ""} onChange={(e) => setV("year", e.target.value)} /></Field>
-              <Field label="Body type"><Pick value={f.vehicle.bodyType} opts={BODIES} onChange={(v) => setV("bodyType", v)} /></Field>
-              <Field label="Fuel"><Pick value={f.vehicle.fuel} opts={FUELS} onChange={(v) => setV("fuel", v)} /></Field>
-              <Field label="Transmission"><Pick value={f.vehicle.transmission} opts={["Automatic", "Manual"]} onChange={(v) => setV("transmission", v)} /></Field>
+              <Field label="Body type"><Pick value={f.vehicle.bodyType ?? ""} opts={BODIES} onChange={(v) => setV("bodyType", v)} /></Field>
+              <Field label="Fuel"><Pick value={f.vehicle.fuel ?? ""} opts={FUELS} onChange={(v) => setV("fuel", v)} /></Field>
+              <Field label="Transmission"><Pick value={f.vehicle.transmission ?? ""} opts={["Automatic", "Manual"]} onChange={(v) => setV("transmission", v)} /></Field>
               <Field label="Mileage"><Input placeholder="65,000 km" value={f.vehicle.mileage ?? ""} onChange={(e) => setV("mileage", e.target.value)} /></Field>
               <Field label="Price"><Input placeholder="KES 6,500,000" value={f.vehicle.price ?? ""} onChange={(e) => setV("price", e.target.value)} /></Field>
               <div className="sm:col-span-2"><Field label="Link to car on beseki.com"><Input placeholder="https://beseki.com/…" value={f.vehicle.listingUrl ?? ""} onChange={(e) => setV("listingUrl", e.target.value)} /></Field></div>
@@ -140,9 +147,9 @@ function WritePage() {
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return <div className="grid gap-1.5"><Label>{label}</Label>{children}</div>;
 }
-function Pick({ value, opts, labels, onChange }: { value?: string; opts: string[]; labels?: string[]; onChange: (v: string) => void }) {
+function Pick({ value, opts, labels, onChange }: { value: string; opts: string[]; labels?: string[]; onChange: (v: string) => void }) {
   return (
-    <select className="h-10 rounded-md border border-input bg-background px-3 text-sm" value={value ?? ""} onChange={(e) => onChange(e.target.value)}>
+    <select className="h-10 rounded-md border border-input bg-background px-3 text-sm" value={value} onChange={(e) => onChange(e.target.value)}>
       <option value="">— Choose —</option>
       {opts.map((o, i) => <option key={o} value={o}>{labels?.[i] ?? o}</option>)}
     </select>
