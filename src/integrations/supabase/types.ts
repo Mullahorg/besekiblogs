@@ -26,6 +26,7 @@ export type Database = {
           ip_hash: string | null
           user_agent: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_id?: string | null
@@ -62,6 +63,7 @@ export type Database = {
           slug: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           bio?: string | null
@@ -93,6 +95,7 @@ export type Database = {
           post_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -127,6 +130,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           color_token?: string
           created_at?: string
@@ -163,6 +167,7 @@ export type Database = {
           post_id: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           author_email?: string | null
           author_name?: string | null
@@ -204,21 +209,22 @@ export type Database = {
       }
       homepage_layout: {
         Row: {
-          config: Json
+          config: NonNullable<Json>
           id: string
           is_active: boolean
           section_type: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
-          config?: Json
+          config?: NonNullable<Json>
           id?: string
           is_active?: boolean
           section_type: string
           sort_order?: number
         }
         Update: {
-          config?: Json
+          config?: NonNullable<Json>
           id?: string
           is_active?: boolean
           section_type?: string
@@ -244,6 +250,7 @@ export type Database = {
           uploaded_by: string | null
           width: number | null
         }
+        ComputedFields: never
         Insert: {
           alt_text?: string | null
           caption?: string | null
@@ -293,6 +300,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category_preferences?: string[] | null
           confirmed_at?: string | null
@@ -330,6 +338,7 @@ export type Database = {
           type: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           body?: string | null
           created_at?: string
@@ -363,6 +372,7 @@ export type Database = {
           post_id: string
           title: string | null
         }
+        ComputedFields: never
         Insert: {
           author_id?: string | null
           body_json?: Json | null
@@ -399,6 +409,7 @@ export type Database = {
           viewed_on: string
           views: number
         }
+        ComputedFields: never
         Insert: {
           post_id: string
           viewed_on?: string
@@ -431,7 +442,7 @@ export type Database = {
           cover_image_url: string | null
           created_at: string
           created_by_user_id: string | null
-          custom_fields: Json
+          custom_fields: NonNullable<Json>
           deleted_at: string | null
           editors_pick: boolean
           excerpt: string | null
@@ -456,6 +467,7 @@ export type Database = {
           type: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author_ids?: string[] | null
           body_json?: Json | null
@@ -467,7 +479,7 @@ export type Database = {
           cover_image_url?: string | null
           created_at?: string
           created_by_user_id?: string | null
-          custom_fields?: Json
+          custom_fields?: NonNullable<Json>
           deleted_at?: string | null
           editors_pick?: boolean
           excerpt?: string | null
@@ -503,7 +515,7 @@ export type Database = {
           cover_image_url?: string | null
           created_at?: string
           created_by_user_id?: string | null
-          custom_fields?: Json
+          custom_fields?: NonNullable<Json>
           deleted_at?: string | null
           editors_pick?: boolean
           excerpt?: string | null
@@ -563,6 +575,7 @@ export type Database = {
           slug: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           bio?: string | null
@@ -594,6 +607,7 @@ export type Database = {
           status_code: number
           to_path: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           from_path: string
@@ -623,6 +637,7 @@ export type Database = {
           slug: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           cover_image_id?: string | null
           created_at?: string
@@ -650,19 +665,20 @@ export type Database = {
           key: string
           updated_at: string
           updated_by: string | null
-          value: Json
+          value: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           key: string
           updated_at?: string
           updated_by?: string | null
-          value: Json
+          value: NonNullable<Json>
         }
         Update: {
           key?: string
           updated_at?: string
           updated_by?: string | null
-          value?: Json
+          value?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -676,6 +692,7 @@ export type Database = {
           updated_at: string
           usage_count: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           deleted_at?: string | null
@@ -708,6 +725,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           cover_image_id?: string | null
           created_at?: string
@@ -739,6 +757,7 @@ export type Database = {
           role: Database["public"]["Enums"]["journal_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
